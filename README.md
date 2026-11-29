@@ -50,3 +50,7 @@ After extracting the package, run:
 `powershell -ExecutionPolicy Bypass -File .\restore.ps1 -Destination C:\path\lipid-drop-imaging`
 Choose a new destination. The script restores all pinned component revisions from
 the local bundles and places each component on lipid-drop-imaging.
+
+## Raman microscope camera and image scale
+
+Hamamatsu ORCA-Flash4.0 V2 (C11440-22CU), 6.5 um sensor pixels. The bakkk_v2 configuration selects HamamatsuHam_DCAM for GFP and requests 2x2 binning at startup. At 40x with a 1x relay the theoretical sampling is 0.325 um per binned pixel (0.1625 at 1x1). Verify actual acquisition binning, relay and scale empirically. Keep the 40x pixel-to-stage transform unset until measured. The July 23 model contains objective indices 3 and 5; 40x uses index 4.

@@ -29,10 +29,16 @@ internal static class Program
         bool createdNew;
         using (var mutex = new Mutex(true, MutexName, out createdNew))
         {
-            if (!createdNew)
+            bool acquired = createdNew;
+            if (!acquired)
+            {
+                try { acquired = mutex.WaitOne(TimeSpan.FromSeconds(8)); }
+                catch (AbandonedMutexException) { acquired = true; }
+            }
+            if (!acquired)
             {
                 MessageBox.Show(
-                    "LipidDrop Imaging is already running.",
+                    "LipidDrop Imaging is open or still closing. Return to its window, or retry after shutdown completes.",
                     "LipidDrop Imaging",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
